@@ -1,7 +1,7 @@
 {
   "name": "last-outpost",
   "productName": "Last Outpost",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Last Outpost — zombie survival shooter.",
   "author": "Jason Apsokardu",
   "main": "main.js",
