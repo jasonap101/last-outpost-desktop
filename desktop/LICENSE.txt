@@ -1,0 +1,11 @@
+LAST OUTPOST — END USER LICENSE AGREEMENT
+
+By installing Last Outpost you agree to these terms.
+
+1. License. You may install and play Last Outpost on computers you own or control for personal, non-commercial use. You may not resell, redistribute or modify the program.
+2. Content. Last Outpost is a game for adults (18+). It contains fantasy violence, blood and gore, and flashing lights that may affect people with photosensitive epilepsy.
+3. ActivePulse Plus edition. The ActivePulse Plus edition requires an active ActivePulse Plus membership and an internet connection each time it starts. It is governed by the ActivePulse Terms of Service and Privacy Policy at activepulseapp.com.
+4. Data. The game does not collect personal data. If you choose to send a bug report, the description, the optional email you give, and basic device and game info are sent to us to fix problems.
+5. Textures. High-resolution textures are from Poly Haven (polyhaven.com) under the CC0 license.
+6. No warranty. The program is provided "as is", without warranty of any kind. To the fullest extent allowed by law, we are not liable for any damages arising from its use.
+7. You can uninstall at any time from Windows Settings > Apps.

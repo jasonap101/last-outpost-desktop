@@ -1,10 +1,48 @@
 {
   "appId": "com.pulse7920.lastoutpost",
   "productName": "Last Outpost",
-  "files": ["main.js", "edition.json", "package.json", "build/icon.*"],
-  "extraResources": [{ "from": "../game/tex", "to": "game/tex", "filter": ["**/*"] }],
-  "directories": { "output": "dist-plus" },
-  "win": { "target": ["nsis"], "icon": "build/icon.ico" },
-  "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "createDesktopShortcut": true,
-    "createStartMenuShortcut": true, "shortcutName": "Last Outpost", "runAfterFinish": true, "artifactName": "LastOutpost-Setup.${ext}" }
+  "files": [
+    "main.js",
+    "edition.json",
+    "package.json",
+    "build/icon.*"
+  ],
+  "extraResources": [
+    {
+      "from": "../game/tex",
+      "to": "game/tex",
+      "filter": [
+        "**/*"
+      ]
+    }
+  ],
+  "directories": {
+    "output": "dist-plus"
+  },
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": false,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "shortcutName": "Last Outpost",
+    "runAfterFinish": true,
+    "artifactName": "LastOutpost-Setup.${ext}",
+    "allowElevation": true,
+    "menuCategory": false,
+    "license": "LICENSE.txt",
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "installerHeaderIcon": "build/icon.ico",
+    "installerSidebar": "build/installerSidebar.bmp",
+    "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+    "uninstallDisplayName": "Last Outpost",
+    "deleteAppDataOnUninstall": false
+  }
 }
