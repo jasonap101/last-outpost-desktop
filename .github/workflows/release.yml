@@ -1,0 +1,26 @@
+name: Release Plus launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-textures.mjs 2k
+      - working-directory: desktop
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win --config builder-plus.json --publish never
+      - name: Publish release
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG=v$(node -p "require('./desktop/package.json').version")-${GITHUB_RUN_NUMBER}
+          gh release create "$TAG" desktop/dist-plus/LastOutpost-Setup.exe --title "Last Outpost $TAG" --notes "Desktop launcher for ActivePulse Plus members: farther view distance, 4K, high-resolution textures. Requires an active ActivePulse Plus membership each time it starts." --latest

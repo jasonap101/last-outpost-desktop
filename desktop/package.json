@@ -1,0 +1,10 @@
+{
+  "name": "last-outpost",
+  "productName": "Last Outpost",
+  "version": "1.1.0",
+  "description": "Last Outpost — zombie survival shooter.",
+  "author": "Jason Apsokardu",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "33.4.11", "electron-builder": "25.1.8" }
+}
