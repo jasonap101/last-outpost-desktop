@@ -6,15 +6,15 @@ const RES = process.argv[2] || "2k", OUT = path.resolve("game/tex"), API = "http
 const UA = { "user-agent": "LastOutpost-build/1.0 (texture fetch for game build)" };
 // surface -> scoring rules. include: words that should appear in id/name/tags/categories; exclude: words that disqualify.
 const SLOTS = {
-  ground:  { inc: ["mud", "dirt", "soil", "forest_ground", "ground"], cat: ["terrain"], exc: ["aerial", "snow", "beach", "sand", "rock_face", "cliff", "moss"] },
+  ground:  { inc: ["brown_mud", "mud", "forest_ground", "dirt", "soil", "ground"], cat: ["terrain"], exc: ["aerial", "snow", "beach", "sand", "rock_face", "cliff", "moss", "red", "grass", "leaves"] },
   asph:    { inc: ["asphalt", "road"], cat: ["asphalt", "road"], exc: ["aerial", "marking", "line"] },
   conc:    { inc: ["concrete_wall", "concrete"], cat: ["concrete"], exc: ["floor", "tiles", "aerial", "pavement"] },
   floor:   { inc: ["concrete_floor", "floor", "garage"], cat: ["concrete", "floor"], exc: ["wood", "tile", "carpet", "marble"] },
   brick:   { inc: ["red_brick", "brick_wall", "brick"], cat: ["brick"], exc: ["white", "painted", "floor", "pavement"] },
   plaster: { inc: ["plaster", "painted_plaster", "stucco"], cat: ["plaster"], exc: ["brick", "floor"] },
   bldg:    { inc: ["concrete_wall", "wall", "facade"], cat: ["wall", "concrete"], exc: ["brick", "wood", "tile", "floor"] },
-  roof:    { inc: ["roof", "roofing", "tar", "shingle"], cat: ["roofing"], exc: ["thatch", "clay"] },
-  sand:    { inc: ["burlap", "fabric", "canvas", "sack"], cat: ["fabric"], exc: ["leather", "carpet", "pattern", "lace", "velvet"] },
+  roof:    { inc: ["tar", "bitumen", "roof", "concrete_floor", "concrete"], cat: ["roofing", "concrete"], exc: ["thatch", "clay", "slate", "tile", "shingle", "wood", "wall", "brick"] },
+  sand:    { inc: ["burlap", "jute", "hessian", "sack", "canvas", "coarse"], cat: ["fabric"], exc: ["leather", "carpet", "pattern", "lace", "velvet", "denim", "denmin", "jeans", "silk", "knit", "wool", "floral", "print"] },
 };
 const j = async (u) => { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
 const all = await j(`${API}/assets?t=textures`);
