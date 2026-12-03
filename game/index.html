@@ -744,13 +744,31 @@ const B=(m,x,y,z,sx,sy,sz,rx=0,tag=0,tint=null)=>['b',m,x,y,z,sx,sy,sz,rx,0,0,ta
 const C=(m,x,y,z,d,l,tag=0,tint=null,rx=PI/2,rz=0)=>['c',m,x,y,z,d,l,d,rx,0,rz,tag,tint];
 const T_=(m,x,y,z,d,l,tint=null)=>['t',m,x,y,z,d,l,d,PI/2,0,0,0,tint];
 const ridges=(a,y,z0,z1,w,step=.013,tag=0)=>{for(let z=z0;z<=z1;z+=step)a.push(B('poly',0,y,z,w,.0035,.0055,0,tag,[.13,.13,.13]))};
-// SIDEARM: polymer striker pistol layout
-const pP=[B('gun',0,.042,-.083,.025,.03,.186,0,'slide'),C('poly',0,.042,-.177,.0095,.006,'slide',DK),B('poly',0,.0575,-.058,.012,.002,.034,0,'slide',DK),
- B('poly',0,.017,-.083,.024,.021,.17,0,0,BLK),B('poly',0,.004,-.142,.02,.007,.04,0,0,BLK),B('poly',0,-.004,-.046,.02,.005,.056,0,0,BLK),B('poly',0,.004,-.073,.02,.02,.006,0,0,BLK),
- B('poly',0,.004,-.047,.005,.017,.005,0,0,[.12,.12,.12]),B('poly',0,-.046,.004,.027,.1,.05,.24,0,BLK),B('poly',0,-.098,.018,.029,.012,.052,.24,'mag',BLK),
- B('poly',0,.059,-.006,.022,.004,.009,0,'slide',DK),B('poly',-.0075,.0615,-.006,.007,.008,.009,0,'slide',DK),B('poly',.0075,.0615,-.006,.007,.008,.009,0,'slide',DK),
- B('poly',0,.0605,-.168,.0035,.008,.005,0,'slide',DK),B('glow',0,.0625,-.1652,.0019,.0019,.0006,0,'slide',TRIT),B('glow',-.0075,.062,-.0013,.0016,.0016,.0006,0,'slide',TRIT),B('glow',.0075,.062,-.0013,.0016,.0016,.0006,0,'slide',TRIT)];
-for(let i=0;i<6;i++)for(const sx of [-1,1])pP.push(B('poly',sx*.0127,.044,.003-i*.0045,.0012,.022,.0022,0,'slide',DK));
+// SIDEARM (GL-17): Glock-17-style polymer striker pistol. Boxy flat-top slide with chamfered edges, beveled nose,
+// rear serrations, U-notch white-outline rear sight, white-dot front sight, rail, squared trigger guard, finger-groove grip.
+const PF_=[.075,.075,.072],WS_=[.9,.9,.86];
+const pP=[
+ // slide
+ B('gun',0,.0425,-.082,.0255,.029,.17,0,'slide'),B('gun',0,.041,-.172,.0238,.025,.014,-.12,'slide'),
+ B('gun',-.0113,.0558,-.082,.0045,.0045,.184,0,'slide',null),B('gun',.0113,.0558,-.082,.0045,.0045,.184,0,'slide',null),
+ B('poly',.0055,.0572,-.046,.0128,.0012,.034,0,'slide',DK),B('poly',.0129,.0505,-.046,.0012,.012,.034,0,'slide',DK),
+ B('gun',.0012,.0566,-.046,.0118,.0022,.03,0,'slide',[.3,.3,.29]),B('gun',.0133,.049,-.026,.0012,.0042,.016,0,'slide',[.2,.2,.2]),
+ C('poly',0,.044,-.1795,.0098,.004,'slide',DK),C('gun',0,.044,-.1785,.011,.002,'slide',[.25,.25,.24]),
+ // sights: U-notch rear with white outline, white-dot front
+ B('poly',0,.0593,-.004,.0215,.0055,.008,0,'slide',DK),B('poly',-.0068,.0626,-.004,.0075,.0012,.008,0,'slide',DK),B('poly',.0068,.0626,-.004,.0075,.0012,.008,0,'slide',DK),
+ B('glow',-.0052,.0618,-.0083,.0022,.0042,.0005,0,'slide',WS_),B('glow',.0052,.0618,-.0083,.0022,.0042,.0005,0,'slide',WS_),B('glow',0,.0598,-.0083,.0083,.0012,.0005,0,'slide',WS_),
+ B('poly',0,.0602,-.166,.0032,.0075,.006,0,'slide',DK),B('glow',0,.0624,-.1692,.0021,.0021,.0005,0,'slide',WS_),
+ // frame: dust cover with accessory rail, trigger guard, trigger with safety blade
+ B('poly',0,.0205,-.084,.0225,.016,.17,0,0,PF_),B('poly',0,.009,-.142,.0215,.008,.05,0,0,PF_),
+ B('poly',0,-.006,-.074,.0175,.026,.007,-.08,0,PF_),B('poly',0,-.0165,-.052,.0175,.006,.046,0,0,PF_),B('poly',0,.0035,-.03,.0175,.012,.006,0,0,PF_),
+ B('poly',0,.002,-.047,.0045,.018,.006,-.15,0,[.1,.1,.1]),B('poly',0,.0005,-.0505,.0018,.01,.003,-.15,0,[.2,.2,.2]),
+ // grip: 22-degree angle, finger grooves, backstrap hump, flush magazine baseplate
+ B('poly',0,-.045,.0045,.0285,.1,.052,.36,0,PF_),B('poly',0,.012,.016,.0255,.012,.024,.2,0,PF_),
+ B('poly',0,-.096,.022,.03,.01,.054,.36,'mag',[.06,.06,.06]),
+ B('poly',.0,.017,.004,.0255,.006,.012,0,0,PF_),B('poly',-.0127,.0105,-.02,.0012,.006,.01,0,0,[.12,.12,.12])];
+for(const y of [-.036,-.058])pP.push(C('poly',0,y,-.019+(y+.036)*.36,.012,.029,0,PF_,0,PI/2));
+for(let i=0;i<8;i++)for(const sx of [-1,1])pP.push(B('poly',sx*.0129,.0435,.0045-i*.0038,.0012,.023,.0018,0,'slide',DK));
+for(let i=0;i<3;i++)pP.push(B('poly',0,.0115,-.13+i*.012,.0228,.003,.004,0,0,[.05,.05,.05]));
 // CARBINE: direct-impingement 5.56 carbine with red-dot sight
 const pR=[B('gun',0,.035,-.03,.03,.04,.2),B('poly',.0155,.04,-.035,.0015,.016,.05,0,0,DK),B('gun',.019,.045,.02,.008,.012,.016),B('gun',0,-.002,-.01,.028,.036,.16),B('gun',0,-.036,-.062,.03,.05,.072),
  B('poly',0,-.1,-.068,.023,.09,.064,-.12,'mag',MAGC),B('poly',0,-.166,-.083,.023,.06,.06,-.32,'mag',MAGC),B('poly',0,-.198,-.094,.025,.012,.064,-.32,'mag',DK),
@@ -808,7 +826,7 @@ for(let i=0;i<5;i++)pA.push(B('poly',0,.071,-.08+i*.04,.03,.003,.006,0,0,[.12,.1
  pM.push(B('gun',-.022,.064,-.24,.014,.008,.024),C('poly',-.0185,.0,.0,.012,.004,0,DK,0,PI/2),B('poly',.0185,.02,-.02,.0012,.02,.05,0,0,DK));
  pL.push(B('gun',0,.112,-.12,.012,.01,.11),B('gun',0,.098,-.08,.01,.022,.01),B('gun',0,.098,-.16,.01,.022,.01),B('poly',0,.091,.06,.03,.006,.02,0,0,DK));
  pD.push(C('gun',.033,.046,.03,.011,.03,0,DK,0,PI/2),B('poly',.05,.046,.03,.016,.016,.016,0,0,DK));
- pP.push(B('poly',-.0127,.012,-.055,.002,.006,.016,0,0,BLK),B('poly',-.0127,.022,-.04,.002,.004,.03,0,0,BLK))}
+ pP.push(B('poly',-.0122,.026,-.052,.0016,.004,.022,0,0,[.12,.12,.12]),B('poly',-.0122,.022,-.066,.0016,.004,.008,0,0,[.4,.4,.4]),B('poly',.0122,.022,-.066,.0016,.004,.008,0,0,[.4,.4,.4]))}
 const WD={
  pistol:{n:'GL-17 9MM',a:'9mm',mag:15,dmg:36,rpm:420,auto:0,hip:.016,ads:.0035,rec:.03,rl:1.45,pel:1,snd:'p',hs:2.6,hipP:[.12,-.15,-.42],adsP:[0,-.0645,-.3],mz:[0,.042,-.18],fov:58,parts:pP,hR:[0,-.06,.01],hL:[-.012,-.07,-.01]},
  rifle:{n:'M4K CARBINE 5.56',a:'556',mag:30,dmg:30,rpm:720,auto:1,hip:.024,ads:.003,rec:.017,rl:2.1,pel:1,snd:'r',hs:2.5,hipP:[.13,-.16,-.44],adsP:[0,-.096,-.25],mz:[0,.035,-.7],fov:52,parts:pR,hR:[0,-.065,.05],hL:[0,-.005,-.31]},
@@ -1091,7 +1109,7 @@ function drawWeaponModel(k,P0){UVK=22;for(const p of WD[k].parts){const [mesh,ma
 function drawGun_(){const k=WS.cur,w=WD[k],a=WS.ads,sprint=WS.spr||0,SPP=window.__SP||(k==='pistol'?[-.02,.01,.04,-.35,.12,.3]:[0,.015,.03,-.12,.22,.45]),sb=sprint*Math.sin(PL.bob*2)*.012,rlp=WS.rl?clamp(WS.rlT/(w.shell?1:w.rl*rlM()),0,1):0,dip=WS.rl?(w.shell?1:Math.sin(rlp*PI)):0;
  if(w.scope&&a>.9)return;const bx=mix(w.hipP[0],w.adsP[0],a),by=mix(w.hipP[1],w.adsP[1],a),bz=mix(w.hipP[2],w.adsP[2],a),bob=Math.sin(PL.bob)*.012*(1-a*.85),bob2=Math.abs(Math.cos(PL.bob))*.01*(1-a*.85);
  const bash=WS.bash>0?Math.sin((1-WS.bash)*PI):0;
- trs(GM,bx+bob+WS.swX*(1-a*.7)+sprint*SPP[0]+sb-dip*.02,by-bob2+WS.swY*(1-a*.7)-WS.sw*.3-dip*.05+sprint*SPP[1]-Math.abs(sb),bz+WS.kick*.05-bash*.15+sprint*SPP[2],WS.kick*.06+sprint*SPP[3]+dip*.45+bash*.4,sprint*SPP[4]+WS.swX*-1.2-bash*.3,dip*.55+WS.swX*1.5+sprint*SPP[5],1,1,1);mul(GM,CW,GM);
+ trs(GM,bx+bob+WS.swX*(1-a*.7)+sprint*SPP[0]+sb-dip*.02,by-bob2+WS.swY*(1-a*.7)-WS.sw*.3-dip*.05+sprint*SPP[1]-Math.abs(sb),bz+WS.kick*.05-bash*.15+sprint*SPP[2],WS.kick*.06+sprint*SPP[3]+dip*.45+bash*.4,sprint*SPP[4]+WS.swX*-1.2-bash*.3,dip*.55+WS.swX*1.5+sprint*SPP[5],1,1,1);mul(GM,CW,GM);if(TEST&&window.__GROT){const r_=trs(M(),-.14,.1,-.08,0,window.__GROT,0,1,1,1);mul(GM,GM,r_)}
  const pump=WS.pump>0?Math.sin(clamp(1-WS.pump,0,1)*PI)*.1:0,slide=WS.slide*.035+(WS.own[k].mag===0&&k==='pistol'?.035:0),magD=WS.rl&&!w.shell?ss(.15,.35,rlp)*(1-ss(.5,.7,rlp))*.25:0;
  for(const p of w.parts){const [mesh,mat,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0,tag=0,tint=null]=p;let ox=0,oy=0,oz=0;if(tag==='slide')oz=slide;if(tag==='mag')oy=-magD;if(tag==='pump')oz=pump;
   trs(T1,x+ox,y+oy,z+oz,rx,ry,rz,sx,sy,sz);mul(T1,GM,T1);part_(mesh==='c'?'cyl':mesh==='t'?'tube':'rbox',mat,T1,tint,null,null,[sx,sy,sz])}

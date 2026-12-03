@@ -1,7 +1,7 @@
 {
   "name": "last-outpost",
   "productName": "Dead Perimeter",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Dead Perimeter — zombie survival shooter.",
   "author": "Jason Apsokardu",
   "main": "main.js",
