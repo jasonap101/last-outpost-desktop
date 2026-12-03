@@ -1,6 +1,6 @@
 {
   "appId": "com.pulse7920.lastoutpost",
-  "productName": "Last Outpost",
+  "productName": "Dead Perimeter",
   "files": [
     "main.js",
     "edition.json",
@@ -31,9 +31,9 @@
     "perMachine": false,
     "createDesktopShortcut": "always",
     "createStartMenuShortcut": true,
-    "shortcutName": "Last Outpost",
+    "shortcutName": "Dead Perimeter",
     "runAfterFinish": true,
-    "artifactName": "LastOutpost-Setup.${ext}",
+    "artifactName": "DeadPerimeter-Setup.${ext}",
     "allowElevation": true,
     "menuCategory": false,
     "license": "LICENSE.txt",
@@ -42,7 +42,7 @@
     "installerHeaderIcon": "build/icon.ico",
     "installerSidebar": "build/installerSidebar.bmp",
     "uninstallerSidebar": "build/uninstallerSidebar.bmp",
-    "uninstallDisplayName": "Last Outpost",
+    "uninstallDisplayName": "Dead Perimeter",
     "deleteAppDataOnUninstall": false
   }
 }

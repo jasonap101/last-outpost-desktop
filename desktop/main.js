@@ -1,4 +1,4 @@
-// Last Outpost desktop app (Electron). One codebase, two editions chosen at build time (edition.json):
+// Dead Perimeter desktop app (Electron). One codebase, two editions chosen at build time (edition.json):
 //   "steam" — standalone: plays the bundled game from resources/game. No account needed.
 //   "plus"  — ActivePulse Plus launcher: loads the game from activepulseapp.com (the page checks Plus membership)
 //             and serves the bundled high-res textures locally, so the download carries the big files.
@@ -31,18 +31,18 @@ function serveFrom(dir, rel) {
 let win;
 function create() {
   win = new BrowserWindow({
-    width: 1600, height: 900, minWidth: 1024, minHeight: 600, backgroundColor: "#000", title: "Last Outpost",
+    width: 1600, height: 900, minWidth: 1024, minHeight: 600, backgroundColor: "#000", title: "Dead Perimeter",
     autoHideMenuBar: true, show: true,
     icon: path.join(__dirname, "build", process.platform === "win32" ? "icon.ico" : "icon.png"),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false },
   });
   win.webContents.setUserAgent(win.webContents.getUserAgent() + " LastOutpostDesktop/1.1" + (EDITION === "steam" ? " LastOutpostSteam/1.1" : ""));
   // Show a loading screen right away so the window always appears, then load the game.
-  win.loadURL("data:text/html," + encodeURIComponent('<body style="margin:0;background:#0b0c09;color:#e2c36b;font:600 22px system-ui;display:grid;place-items:center;height:100vh;letter-spacing:.2em">LAST OUTPOST<br><span style="font-size:13px;color:#9a937f;letter-spacing:.1em">Loading…</span></body>'));
+  win.loadURL("data:text/html," + encodeURIComponent('<body style="margin:0;background:#0b0c09;color:#e2c36b;font:600 22px system-ui;display:grid;place-items:center;height:100vh;letter-spacing:.2em">DEAD PERIMETER<br><span style="font-size:13px;color:#9a937f;letter-spacing:.1em">Loading…</span></body>'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; });
   win.webContents.on("will-navigate", (e, url) => { if (!allowed(url)) { e.preventDefault(); if (/^https?:\/\//.test(url)) shell.openExternal(url); } });
   win.webContents.on("did-fail-load", (_e, _c, _d, _u, isMain) => {
-    if (isMain && EDITION !== "steam") win.loadURL("data:text/html," + encodeURIComponent('<body style="background:#000;color:#ddd;font:16px system-ui;display:grid;place-items:center;height:100vh;text-align:center"><div><h2>Last Outpost needs an internet connection</h2><p>It checks your ActivePulse Plus membership each time it starts.</p><p>Reconnect and press F5.</p></div>'));
+    if (isMain && EDITION !== "steam") win.loadURL("data:text/html," + encodeURIComponent('<body style="background:#000;color:#ddd;font:16px system-ui;display:grid;place-items:center;height:100vh;text-align:center"><div><h2>Dead Perimeter needs an internet connection</h2><p>It checks your ActivePulse Plus membership each time it starts.</p><p>Reconnect and press F5.</p></div>'));
   });
   win.webContents.on("render-process-gone", () => win.loadURL(START));
   win.webContents.on("before-input-event", (_e, i) => {

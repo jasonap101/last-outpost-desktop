@@ -23,4 +23,4 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG=v$(node -p "require('./desktop/package.json').version")-${GITHUB_RUN_NUMBER}
-          gh release create "$TAG" desktop/dist-plus/LastOutpost-Setup.exe --title "Last Outpost $TAG" --notes "Desktop launcher for ActivePulse Plus members: farther view distance, 4K, high-resolution textures. Requires an active ActivePulse Plus membership each time it starts." --latest
+          gh release create "$TAG" desktop/dist-plus/DeadPerimeter-Setup.exe --title "Dead Perimeter $TAG" --notes "Desktop launcher for ActivePulse Plus members: farther view distance, 4K, high-resolution textures. Requires an active ActivePulse Plus membership each time it starts." --latest
