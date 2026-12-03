@@ -1,0 +1,15 @@
+High-resolution textures from Poly Haven (https://polyhaven.com), released under CC0.
+
+ground: Brown Mud 03 — https://polyhaven.com/a/brown_mud_03
+asph: Asphalt 02 — https://polyhaven.com/a/asphalt_02
+conc: Concrete Wall 003 — https://polyhaven.com/a/concrete_wall_003
+floor: Concrete Floor Worn 001 — https://polyhaven.com/a/concrete_floor_worn_001
+brick: Red Brick — https://polyhaven.com/a/red_brick
+plaster: Painted Plaster Wall — https://polyhaven.com/a/painted_plaster_wall
+bldg: Concrete Wall 007 — https://polyhaven.com/a/concrete_wall_007
+roof: Bitumen — https://polyhaven.com/a/bitumen
+planks: Blue Painted Planks — https://polyhaven.com/a/blue_painted_planks
+rock: Rock Face 03 — https://polyhaven.com/a/rock_face_03
+snow: Snow 02 — https://polyhaven.com/a/snow_02
+sand: Hessian 230 — https://polyhaven.com/a/hessian_230
+gun: Brushed gunmetal steel (generated, ActivePulse) — https://activepulseapp.com

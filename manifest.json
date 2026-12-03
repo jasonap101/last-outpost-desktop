@@ -1,0 +1,150 @@
+{
+ "source": "Poly Haven (polyhaven.com) — CC0",
+ "resolution": "1k",
+ "fetched": "2026-12-03T11:13:54.997Z",
+ "tex": {
+  "ground": {
+   "id": "brown_mud_03",
+   "name": "Brown Mud 03",
+   "url": "https://polyhaven.com/a/brown_mud_03",
+   "diff": "ground_diff.jpg",
+   "nor": "ground_nor.jpg",
+   "rough": "ground_rough.jpg",
+   "disp": "ground_disp.jpg",
+   "m": 1.299996018409729,
+   "adj": 0.42
+  },
+  "asph": {
+   "id": "asphalt_02",
+   "name": "Asphalt 02",
+   "url": "https://polyhaven.com/a/asphalt_02",
+   "diff": "asph_diff.jpg",
+   "nor": "asph_nor.jpg",
+   "rough": "asph_rough.jpg",
+   "disp": "asph_disp.jpg",
+   "m": 3.000000238418579,
+   "adj": 1
+  },
+  "conc": {
+   "id": "concrete_wall_003",
+   "name": "Concrete Wall 003",
+   "url": "https://polyhaven.com/a/concrete_wall_003",
+   "diff": "conc_diff.jpg",
+   "nor": "conc_nor.jpg",
+   "rough": "conc_rough.jpg",
+   "disp": "conc_disp.jpg",
+   "m": 3,
+   "adj": 1
+  },
+  "floor": {
+   "id": "concrete_floor_worn_001",
+   "name": "Concrete Floor Worn 001",
+   "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "diff": "floor_diff.jpg",
+   "nor": "floor_nor.jpg",
+   "rough": "floor_rough.jpg",
+   "disp": "floor_disp.jpg",
+   "m": 3,
+   "adj": 1
+  },
+  "brick": {
+   "id": "red_brick",
+   "name": "Red Brick",
+   "url": "https://polyhaven.com/a/red_brick",
+   "diff": "brick_diff.jpg",
+   "nor": "brick_nor.jpg",
+   "rough": "brick_rough.jpg",
+   "disp": "brick_disp.jpg",
+   "m": 1.399999976158142,
+   "adj": 1
+  },
+  "plaster": {
+   "id": "painted_plaster_wall",
+   "name": "Painted Plaster Wall",
+   "url": "https://polyhaven.com/a/painted_plaster_wall",
+   "diff": "plaster_diff.jpg",
+   "nor": "plaster_nor.jpg",
+   "rough": "plaster_rough.jpg",
+   "disp": "plaster_disp.jpg",
+   "m": 2,
+   "adj": 0.7
+  },
+  "bldg": {
+   "id": "concrete_wall_007",
+   "name": "Concrete Wall 007",
+   "url": "https://polyhaven.com/a/concrete_wall_007",
+   "diff": "bldg_diff.jpg",
+   "nor": "bldg_nor.jpg",
+   "rough": "bldg_rough.jpg",
+   "disp": "bldg_disp.jpg",
+   "m": 2.1599998474121094,
+   "adj": 1
+  },
+  "roof": {
+   "id": "bitumen",
+   "name": "Bitumen",
+   "url": "https://polyhaven.com/a/bitumen",
+   "diff": "roof_diff.jpg",
+   "nor": "roof_nor.jpg",
+   "rough": "roof_rough.jpg",
+   "disp": "roof_disp.jpg",
+   "m": 19.999996185302734,
+   "adj": 1
+  },
+  "planks": {
+   "id": "blue_painted_planks",
+   "name": "Blue Painted Planks",
+   "url": "https://polyhaven.com/a/blue_painted_planks",
+   "diff": "planks_diff.jpg",
+   "nor": "planks_nor.jpg",
+   "rough": "planks_rough.jpg",
+   "disp": "planks_disp.jpg",
+   "m": 1,
+   "adj": 1
+  },
+  "rock": {
+   "id": "rock_face_03",
+   "name": "Rock Face 03",
+   "url": "https://polyhaven.com/a/rock_face_03",
+   "diff": "rock_diff.jpg",
+   "nor": "rock_nor.jpg",
+   "rough": "rock_rough.jpg",
+   "disp": "rock_disp.jpg",
+   "m": 2.6999995708465576,
+   "adj": 1
+  },
+  "snow": {
+   "id": "snow_02",
+   "name": "Snow 02",
+   "url": "https://polyhaven.com/a/snow_02",
+   "diff": "snow_diff.jpg",
+   "nor": "snow_nor.jpg",
+   "rough": "snow_rough.jpg",
+   "disp": "snow_disp.jpg",
+   "m": 2,
+   "adj": 1
+  },
+  "sand": {
+   "id": "hessian_230",
+   "name": "Hessian 230",
+   "url": "https://polyhaven.com/a/hessian_230",
+   "diff": "sand_diff.jpg",
+   "nor": "sand_nor.jpg",
+   "rough": "sand_rough.jpg",
+   "disp": "sand_disp.jpg",
+   "m": 0.3,
+   "adj": 1
+  },
+  "gun": {
+   "id": "gunmetal-generated",
+   "name": "Brushed gunmetal steel (generated, ActivePulse)",
+   "url": "https://activepulseapp.com",
+   "diff": "gun_diff.jpg",
+   "nor": "gun_nor.png",
+   "rough": "gun_rough.png",
+   "disp": "gun_disp.png",
+   "m": 1,
+   "adj": 1
+  }
+ }
+}
