@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/fetch-textures.mjs 1k
+      - run: pip install pillow
       - name: Shrink the custom gun set to 1K
         run: |
           python3 - <<'PY'
