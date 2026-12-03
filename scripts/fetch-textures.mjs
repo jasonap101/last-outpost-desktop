@@ -14,6 +14,9 @@ const SLOTS = {
   plaster: { inc: ["plaster", "painted_plaster", "stucco"], cat: ["plaster"], exc: ["brick", "floor"] },
   bldg:    { inc: ["concrete_wall", "wall", "facade"], cat: ["wall", "concrete"], exc: ["brick", "wood", "tile", "floor"] },
   roof:    { inc: ["tar", "bitumen", "roof", "concrete_floor", "concrete"], cat: ["roofing", "concrete"], exc: ["thatch", "clay", "slate", "tile", "shingle", "wood", "wall", "brick"] },
+  planks:  { inc: ["painted_planks", "weathered_planks", "old_planks", "wood_planks", "planks", "plank"], cat: ["wood"], exc: ["floor", "parquet", "herringbone", "aerial", "table"] },
+  rock:    { inc: ["rock_face", "cliff_side", "rocky_cliff", "rock_wall", "rock"], cat: ["rock", "terrain"], exc: ["aerial", "pebbles", "sand", "snow", "floor", "brick", "tiles", "moss"] },
+  snow:    { inc: ["snow_field", "snow"], cat: ["terrain"], exc: ["aerial", "rock", "brick", "mud"] },
   sand:    { inc: ["burlap", "jute", "hessian", "sack", "canvas", "coarse"], cat: ["fabric"], exc: ["leather", "carpet", "pattern", "lace", "velvet", "denim", "denmin", "jeans", "silk", "knit", "wool", "floral", "print"] },
 };
 const j = async (u) => { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
@@ -34,14 +37,15 @@ for (const [slot, rule] of Object.entries(SLOTS)) {
     if (used.has(c.id)) continue;
     try {
       const f = await j(`${API}/files/${c.id}`);
-      const D = f.Diffuse || f.diffuse || f.diff, N = f.nor_gl || f.Normal || f.normal;
+      const D = f.Diffuse || f.diffuse || f.diff, N = f.nor_gl || f.Normal || f.normal, Rg = f.Rough || f.rough || f.roughness, Dp = f.Displacement || f.disp || f.displacement;
       const du = D && D[RES] && (D[RES].jpg || D[RES].png), nu = N && N[RES] && (N[RES].jpg || N[RES].png);
       if (!du || !nu) continue;
       const ext = (u) => (u.url.endsWith(".png") ? ".png" : ".jpg");
-      const dn = `${slot}_diff${ext(du)}`, nn = `${slot}_nor${ext(nu)}`;
-      for (const [u, n] of [[du.url, dn], [nu.url, nn]]) { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error("dl " + r.status); fs.writeFileSync(path.join(OUT, n), Buffer.from(await r.arrayBuffer())); }
+      const pick = (M) => M && M[RES] && (M[RES].jpg || M[RES].png), ru = pick(Rg), pu = pick(Dp);
+      const dn = `${slot}_diff${ext(du)}`, nn = `${slot}_nor${ext(nu)}`, rn = ru && `${slot}_rough${ext(ru)}`, pn = pu && `${slot}_disp${ext(pu)}`;
+      for (const [u, n] of [[du.url, dn], [nu.url, nn], ...(ru ? [[ru.url, rn]] : []), ...(pu ? [[pu.url, pn]] : [])]) { const r = await fetch(u, { headers: UA }); if (!r.ok) throw new Error("dl " + r.status); fs.writeFileSync(path.join(OUT, n), Buffer.from(await r.arrayBuffer())); }
       const dims = c.a.dimensions; // mm [w,h]
-      man.tex[slot] = { id: c.id, name: c.a.name, url: `https://polyhaven.com/a/${c.id}`, diff: dn, nor: nn, m: dims ? Math.max(.3, dims[0] / 1000) : 2, adj: 1 };
+      man.tex[slot] = { id: c.id, name: c.a.name, url: `https://polyhaven.com/a/${c.id}`, diff: dn, nor: nn, rough: rn || null, disp: pn || null, m: dims ? Math.max(.3, dims[0] / 1000) : 2, adj: 1 };
       used.add(c.id); done = true; console.log(`${slot}: ${c.id} (${c.a.name}) ${dims ? dims.join("x") + "mm" : ""}`); break;
     } catch (e) { console.log(`${slot}: skip ${c.id} — ${e.message}`); }
   }
