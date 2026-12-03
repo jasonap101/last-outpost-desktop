@@ -51,6 +51,9 @@ for (const [slot, rule] of Object.entries(SLOTS)) {
   }
   if (!done) console.log(`${slot}: no match, keeping procedural texture`);
 }
+// custom texture sets made for the game (game/tex-custom): copied in as-is
+try { const CD = path.resolve("game/tex-custom"), cj = JSON.parse(fs.readFileSync(path.join(CD, "custom.json"), "utf8"));
+  for (const [k, e] of Object.entries(cj)) { for (const f of [e.diff, e.nor, e.rough, e.disp].filter(Boolean)) fs.copyFileSync(path.join(CD, f), path.join(OUT, f)); man.tex[k] = e; console.log(`${k}: custom ${e.name}`); } } catch (e) { console.log("no custom textures:", e.message); }
 // optional manual overrides: scripts/texture-overrides.json { slot: { id?, adj? } } applied on next run / adj applied now
 try { const ov = JSON.parse(fs.readFileSync("scripts/texture-overrides.json", "utf8")); for (const [k, o] of Object.entries(ov)) if (man.tex[k] && o.adj) man.tex[k].adj = o.adj; } catch {}
 fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(man, null, 1));
